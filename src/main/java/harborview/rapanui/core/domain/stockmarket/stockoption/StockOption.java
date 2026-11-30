@@ -43,14 +43,17 @@ public class StockOption {
                                                     Calculator calculator,
                                                     LifeCycle lifeCycle) {
 
-        var ticker = StockOptionTicker.create(ot, year, month);
+        /*
+        var ticker = StockOptionTicker.create(stock, ot, year, month, lifeCycle);
 
         if (ticker.isRight()) {
             return Either.left(ticker.getLeft());
         }
         return Either.right(new StockOption(stock, ticker.getRight(), calculator, LifeCycle.FROM_JSON));
 
-        //return Either.left(new Error.BusinessError("Not implemented"));
+         */
+        return null;
+
     }
 
     //--------------------------------------------------

@@ -12,7 +12,10 @@ import java.util.regex.Pattern;
 import static harborview.shared.dto.OptionType.CALL;
 import static harborview.shared.dto.OptionType.PUT;
 
+
 public class StockMarketUtil {
+
+    public record OptionInfo(String stockTicker, LocalDate expiry, int strike, OptionType ot) {}
 
     static Pattern pat = Pattern.compile("(\\D+)(\\d)(\\D)\\.*", Pattern.CASE_INSENSITIVE);
 
@@ -27,10 +30,96 @@ public class StockMarketUtil {
 
     public static String stockMarketTickerFor(int oid, int year, int month, OptionType ot) {
         var company = mapOid(oid);
-        var ms = mapMonth(month, ot);
+        //var ms = mapMonth(month, ot);
         return "";
     }
 
+    public static OptionInfo optionInfoFor(String stockMarketTicker) {
+
+        //return new OptionInfo(2);
+        var splt = stockMarketTicker.split(" ");
+        if (splt.length != 3) {
+            return null;
+        }
+
+        return null;
+    }
+
+
+
+
+    private static final Map<Integer,String> oid2str = Map.ofEntries(
+            Map.entry(18,"AKSO"),
+            Map.entry(27,"BAKKA"),
+            Map.entry(26, "BWLPG"),
+            Map.entry(19, "DNB"),
+            Map.entry(20, "DNO"),
+            Map.entry(2, "EQNR"),
+            Map.entry(21, "GJF"),
+            Map.entry(28, "GOGL"),
+            Map.entry(1,  "NHY"),
+            Map.entry(29, "NAS"),
+            Map.entry(7,  "OBX"),
+            Map.entry(9,  "ORK"),
+            //Map.entry(12, "PGS"),
+            Map.entry(14, "STB"),
+            Map.entry(23, "SUBC"),
+            Map.entry(6,  "TEL"),
+            Map.entry(16, "TGS"),
+            Map.entry(17, "TOM"),
+            Map.entry(3,  "YAR")
+    );
+
+    private static final Map<String, Integer> str2oid = Map.ofEntries(
+            Map.entry("AKSO", 18),
+            Map.entry("BAKKA", 27),
+            Map.entry("BWLPG", 26),
+            Map.entry("DNB", 19),
+            Map.entry("DNO", 20),
+            Map.entry("EQNR", 2),
+            Map.entry("GJF", 21),
+            Map.entry("GOGL", 28),
+            Map.entry("NHY", 1),
+            Map.entry("NAS", 29),
+            Map.entry("OBX", 7),
+            Map.entry("ORK", 9),
+            //Map.entry("PGS", 12),
+            Map.entry("STB", 14),
+            Map.entry("SUBC", 23),
+            Map.entry("TEL", 6),
+            Map.entry("TGS", 16),
+            Map.entry("TOM", 17),
+            Map.entry( "YAR", 3)
+    );
+
+    public static String mapOid(int value) {
+        return oid2str.get(value);
+    }
+    public static Integer mapString(String value) {
+        return str2oid.get(value);
+    }
+}
+
+/*
+For **NHY**, expiring **December 18, 2026**, strike **$12**, the OSI symbol breaks down as:
+
+        | Field | Value |
+        |---|---|
+        | Root (6 chars) | `NHY   ` (3 spaces padding) |
+        | Expiration (YYMMDD) | `261218` |
+        | Call/Put | `C` or `P` |
+        | Strike × 1000 (8 digits) | `00012000` |
+
+So the full 21-character symbol would be:
+
+        - **Call:** `NHY   261218C00012000`
+        - **Put:** `NHY   261218P00012000`
+
+The strike of $12 becomes `00012000` because it's encoded as **price × 1,000** (12 × 1000 = 12,000), zero-padded to 8 digits. Many display systems strip the root-padding spaces, showing it as `NHY261218C00012000`.
+
+ */
+
+   /*
     public static final Map<String, Tuple2<OptionType, Integer>> str2optInfo =
            Map.ofEntries(
                     Map.entry("A", new Tuple2<>(CALL,1)),
@@ -109,54 +198,4 @@ public class StockMarketUtil {
         throw new RuntimeException("Month should be between 1 and 12");
     }
 
-
-    private static final Map<Integer,String> oid2str = Map.ofEntries(
-            Map.entry(18,"AKSO"),
-            Map.entry(27,"BAKKA"),
-            Map.entry(26, "BWLPG"),
-            Map.entry(19, "DNB"),
-            Map.entry(20, "DNO"),
-            Map.entry(2, "EQNR"),
-            Map.entry(21, "GJF"),
-            Map.entry(28, "GOGL"),
-            Map.entry(1,  "NHY"),
-            Map.entry(29, "NAS"),
-            Map.entry(7,  "OBX"),
-            Map.entry(9,  "ORK"),
-            //Map.entry(12, "PGS"),
-            Map.entry(14, "STB"),
-            Map.entry(23, "SUBC"),
-            Map.entry(6,  "TEL"),
-            Map.entry(16, "TGS"),
-            Map.entry(17, "TOM"),
-            Map.entry(3,  "YAR")
-    );
-    private static final Map<String, Integer> str2oid = Map.ofEntries(
-            Map.entry("AKSO", 18),
-            Map.entry("BAKKA", 27),
-            Map.entry("BWLPG", 26),
-            Map.entry("DNB", 19),
-            Map.entry("DNO", 20),
-            Map.entry("EQNR", 2),
-            Map.entry("GJF", 21),
-            Map.entry("GOGL", 28),
-            Map.entry("NHY", 1),
-            Map.entry("NAS", 29),
-            Map.entry("OBX", 7),
-            Map.entry("ORK", 9),
-            //Map.entry("PGS", 12),
-            Map.entry("STB", 14),
-            Map.entry("SUBC", 23),
-            Map.entry("TEL", 6),
-            Map.entry("TGS", 16),
-            Map.entry("TOM", 17),
-            Map.entry( "YAR", 3)
-    );
-    public static String mapOid(int value) {
-        return oid2str.get(value);
-    }
-    public static Integer mapString(String value) {
-        return str2oid.get(value);
-    }
-}
-
+     */

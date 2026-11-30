@@ -1,10 +1,8 @@
 package harborview.rapanui.adapter.api;
 
-import harborview.rapanui.core.api.critter.query.FetchCrittersQuery;
-import harborview.rapanui.core.api.critter.usecase.FetchCrittersUseCase;
-import harborview.rapanui.core.application.handler.euronext.FetchOptionsHandler;
-import harborview.rapanui.kernel.dto.OptionPurchaseDTO;
+import harborview.rapanui.core.api.stockmarket.StockMarketPort;
 import harborview.rapanui.core.application.common.ApiUtil;
+import harborview.rapanui.kernel.dto.OptionPurchaseDTO;
 import harborview.rapanui.kernel.dto.euronext.OptionPriceDTO;
 import harborview.shared.api.response.PayloadResponse;
 import org.springframework.http.MediaType;
@@ -23,12 +21,11 @@ import java.util.Locale;
 @RequestMapping("/rapanui")
 public class RapanulAPI {
 
-    private final FetchCrittersUseCase useCase;
-    private final FetchOptionsHandler fetchOptionsHandler;
+    private final StockMarketPort port;
 
-    public RapanulAPI(FetchCrittersUseCase useCase, FetchOptionsHandler fetchOptionsHandler) {
-        this.useCase = useCase;
-        this.fetchOptionsHandler = fetchOptionsHandler;
+
+    public RapanulAPI(StockMarketPort port) {
+        this.port = port;
     }
 
     @RequestMapping(method =  RequestMethod.GET, path = "/home")
@@ -38,10 +35,10 @@ public class RapanulAPI {
 
     @GetMapping(value = "/purchase/{ptype}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<PayloadResponse<List<OptionPurchaseDTO>>> purchases(@PathVariable int ptype) {
-        var query = new FetchCrittersQuery(ptype);
-        var result = useCase.handle(query);
+        var result = port.fetchPurchases(ptype);
         return ApiUtil.mapQuery(result);
     }
+
 
     /*
     @GetMapping(value = "/options/{ticker}", produces = MediaType.APPLICATION_JSON_VALUE)

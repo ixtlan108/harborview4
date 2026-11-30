@@ -1,23 +1,37 @@
 package harborview.rapanui.adapter.spi.stockmarket;
 
 import harborview.rapanui.core.domain.repository.StockMarketRepository;
+import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionPurchase;
 import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionTicker;
+import harborview.rapanui.core.domain.value.stockmarket.PurchaseType;
 import harborview.rapanui.core.spi.euronext.EuroNextPort;
 import harborview.rapanui.kernel.dto.euronext.OptionPriceDTO;
 import harborview.rapanui.kernel.error.Error;
 import harborview.shared.functional.Either;
+import org.apache.ibatis.session.SqlSession;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
+@Profile("dev")
 @Component
 public class StockMarketAdapter implements StockMarketRepository {
+    protected final SqlSession session;
     private final EuroNextPort euroNextPort;
 
-    public StockMarketAdapter (EuroNextPort euroNextPort) {
+    public StockMarketAdapter (SqlSession session, EuroNextPort euroNextPort) {
+        this.session = session;
         this.euroNextPort = euroNextPort;
     }
 
     @Override
     public Either<Error, OptionPriceDTO> findOption(StockOptionTicker ticker) {
+        return null;
+    }
+
+    @Override
+    public Either<Error, List<StockOptionPurchase>> readAllCrittersByPurchaseType(PurchaseType purchaseType) {
         return null;
     }
 }

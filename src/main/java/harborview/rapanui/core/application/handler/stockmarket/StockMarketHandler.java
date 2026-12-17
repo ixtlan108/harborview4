@@ -1,6 +1,6 @@
 package harborview.rapanui.core.application.handler.stockmarket;
 
-import harborview.rapanui.core.api.stockmarket.StockMarketPort;
+import harborview.rapanui.core.inputports.stockmarket.StockMarketPort;
 import harborview.rapanui.core.domain.repository.StockMarketRepository;
 import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionPurchase;
 import harborview.rapanui.core.domain.value.stockmarket.PurchaseType;

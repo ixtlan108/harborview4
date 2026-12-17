@@ -1,4 +1,4 @@
-package harborview.rapanui.adapter.spi.mybatis.mapper;
+package harborview.rapanui.adapter.outputports.mybatis.mapper;
 
 import harborview.rapanui.core.domain.stockmarket.critter.RuleType;
 import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionPurchase;

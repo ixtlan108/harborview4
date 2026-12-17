@@ -1,8 +1,7 @@
-package harborview.rapanui.adapter.spi.euronext;
+package harborview.rapanui.adapter.outputports.euronext;
 
 import harborview.rapanui.core.domain.stockmarket.stock.Ticker;
-import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionTicker;
-import harborview.rapanui.core.spi.euronext.EuroNextPort;
+import harborview.rapanui.core.outputports.euronext.EuroNextPort;
 import harborview.rapanui.kernel.dto.euronext.OptionPriceDTO;
 import harborview.rapanui.kernel.dto.euronext.OptionPricesDTO;
 import harborview.rapanui.kernel.error.Error;
@@ -21,9 +20,6 @@ import tools.jackson.databind.ObjectMapper;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 @Component
 public class EuroNextAdapter implements EuroNextPort  {

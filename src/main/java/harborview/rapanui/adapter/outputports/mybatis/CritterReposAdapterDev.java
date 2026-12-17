@@ -1,6 +1,6 @@
-package harborview.rapanui.adapter.spi.mybatis;
+package harborview.rapanui.adapter.outputports.mybatis;
 
-import harborview.rapanui.adapter.spi.mybatis.mapper.CritterMapper;
+import harborview.rapanui.adapter.outputports.mybatis.mapper.CritterMapper;
 import harborview.rapanui.core.application.common.Handler;
 import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionPurchase;
 import harborview.rapanui.core.domain.value.stockmarket.PurchaseType;

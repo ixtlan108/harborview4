@@ -1,4 +1,4 @@
-package harborview.rapanui.adapter.spi.mybatis;
+package harborview.rapanui.adapter.outputports.mybatis;
 
 import harborview.rapanui.core.domain.repository.CritterRepository;
 import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionPurchase;

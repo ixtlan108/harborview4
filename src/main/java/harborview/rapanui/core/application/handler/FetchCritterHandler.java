@@ -1,7 +1,7 @@
 package harborview.rapanui.core.application.handler;
 
-import harborview.rapanui.core.api.critter.query.FetchCrittersQuery;
-import harborview.rapanui.core.api.critter.usecase.FetchCrittersUseCase;
+import harborview.rapanui.core.inputports.critter.query.FetchCrittersQuery;
+import harborview.rapanui.core.inputports.critter.usecase.FetchCrittersUseCase;
 import harborview.rapanui.core.application.mapper.CritterMapper;
 import harborview.rapanui.core.domain.repository.CritterRepository;
 import harborview.rapanui.core.domain.value.stockmarket.PurchaseType;

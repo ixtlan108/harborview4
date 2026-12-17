@@ -1,10 +1,12 @@
-package harborview.rapanui.adapter.spi.stockmarket;
+package harborview.rapanui.adapter.outputports.stockmarket;
 
+import harborview.rapanui.adapter.outputports.mybatis.mapper.CritterMapper;
+import harborview.rapanui.core.application.common.Handler;
 import harborview.rapanui.core.domain.repository.StockMarketRepository;
 import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionPurchase;
 import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionTicker;
 import harborview.rapanui.core.domain.value.stockmarket.PurchaseType;
-import harborview.rapanui.core.spi.euronext.EuroNextPort;
+import harborview.rapanui.core.outputports.euronext.EuroNextPort;
 import harborview.rapanui.kernel.dto.euronext.OptionPriceDTO;
 import harborview.rapanui.kernel.error.Error;
 import harborview.shared.functional.Either;
@@ -32,6 +34,7 @@ public class StockMarketAdapter implements StockMarketRepository {
 
     @Override
     public Either<Error, List<StockOptionPurchase>> readAllCrittersByPurchaseType(PurchaseType purchaseType) {
-        return null;
+        var mapper = session.getMapper(CritterMapper.class);
+        return Handler.handleQuery(() -> mapper.activePurchasesWithCrittersDev(purchaseType.value()));
     }
 }

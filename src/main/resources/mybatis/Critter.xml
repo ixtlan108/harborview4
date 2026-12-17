@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="harborview.rapanui.adapter.spi.mybatis.mapper.CritterMapper">
+<mapper namespace="harborview.rapanui.adapter.outputports.mybatis.mapper.CritterMapper">
 
     <update id="toggleAcceptRule">
         update stockmarket.accept_rules set active=#{isActive} where oid=#{oid}

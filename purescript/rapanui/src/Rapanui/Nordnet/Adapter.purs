@@ -31,7 +31,7 @@ fetchCritters =
 fetchStockOption :: OptionTicker -> Aff (Either AppStatus StockOptionPayload)
 fetchStockOption (OptionTicker ticker) =
   HU.get
-    ("/rapanui/stockoption/" <> ticker)
+    ("/rapanui/stockoption/price" <> ticker)
     CoreJson.stockOptionDecoder
 
 toggleAccActive :: Int -> Boolean -> Aff (Either AppStatus DefaultResponse)

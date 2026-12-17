@@ -1,6 +1,6 @@
-package harborview.rapanui.adapter.api;
+package harborview.rapanui.adapter.inputports;
 
-import harborview.rapanui.core.api.stockmarket.StockMarketPort;
+import harborview.rapanui.core.inputports.stockmarket.StockMarketPort;
 import harborview.rapanui.core.application.common.ApiUtil;
 import harborview.rapanui.kernel.dto.OptionPurchaseDTO;
 import harborview.rapanui.kernel.dto.euronext.OptionPriceDTO;

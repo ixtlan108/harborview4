@@ -1,11 +1,9 @@
 package harborview.stockmarket.service;
 
-import harborview.rapanui.adapter.spi.mybatis.mapper.CritterMapper;
 import harborview.stockmarket.mybatis.StockMapper;
 import harborview.stockmarket.stock.Stock;
 import harborview.stockmarket.stock.StockPrice;
 import harborview.stockmarket.stock.StockTicker;
-import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionPurchase;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

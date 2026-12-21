@@ -8,5 +8,5 @@ import java.util.List;
 
 public interface StockMarketPort {
     Either<Error, List<OptionPurchaseDTO>> fetchPurchases(int purchaseType);
-    Either<Error, OptionPurchaseDTO> findOption(String purchaseType);
+    Either<Error, OptionPurchaseDTO> findOption(int oid);
 }

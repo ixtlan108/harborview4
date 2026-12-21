@@ -11,31 +11,32 @@ import java.time.LocalDate;
 
 public class StockOptionTicker {
 
-    private final LocalDate thirdFriday;
     private final OptionType optionType;
-    private String stockMarketTicker;
     private final Ticker stockTicker;
+    private final int year;
+    private final Month month;
+    private String stockMarketTicker;
+    private LocalDate thirdFriday;
 
     private StockOptionTicker(Ticker stockTicker,
-                              LocalDate thirdFriday,
-                              OptionType optionType) {
-        this.thirdFriday = thirdFriday;
-        this.optionType = optionType;
+                              OptionType optionType,
+                              int year,
+                              Month month) {
         this.stockTicker = stockTicker;
+        this.optionType = optionType;
+        this.year = year;
+        this.month = month;
     }
 
 
     public static Either<Error, StockOptionTicker> create(Ticker stockTicker, OptionType ot, int year, Month month) {
-        var tf = StockMarketUtil.thirdFriday(year, month.getIndex());
-        return Either.right(new StockOptionTicker(stockTicker, tf, ot));
-    }
-
-    public static Either<Error, StockOptionTicker> create(String stockMarketTicker) {
-
-        return null;
+        return Either.right(new StockOptionTicker(stockTicker,ot,year,month));
     }
 
     public LocalDate getThirdFriday() {
+        if (thirdFriday == null) {
+            thirdFriday = StockMarketUtil.thirdFriday(year,month.getIndex());
+        }
         return thirdFriday;
     }
 
@@ -48,5 +49,17 @@ public class StockOptionTicker {
             stockMarketTicker = "NA";
         }
         return stockMarketTicker;
+    }
+
+    public Ticker getStockTicker() {
+        return stockTicker;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public Month getMonth() {
+        return month;
     }
 }

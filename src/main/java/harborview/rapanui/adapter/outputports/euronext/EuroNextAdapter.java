@@ -13,6 +13,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -21,6 +22,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
 
+@Profile({"dev","prod"})
 @Component
 public class EuroNextAdapter implements EuroNextPort  {
     private final int euroNextPort;
@@ -35,15 +37,7 @@ public class EuroNextAdapter implements EuroNextPort  {
 
     @Override
     public Either<Error, OptionPricesDTO> findAllOptions(Ticker ticker) {
-
-        //var cached = cache.get(ticker.getOid());
-
-        //if (cached != null) {
-        //    return Either.right(cached);
-        //} else {
-
         try {
-            var prices = new ArrayList<OptionPriceDTO>();
 
             client = getClient();
 
@@ -58,30 +52,33 @@ public class EuroNextAdapter implements EuroNextPort  {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
             if (response.statusCode() == 200) {
-                ObjectMapper mapper = new ObjectMapper();
-                JsonNode node = mapper.readTree(response.body());
-
-                JsonNode simple = node.get("simple");
-                JsonNode dataArray = simple.get(0).get("data");
-                var maturityDate = simple.get("maturityDate").asString();
-
-                for (var data : dataArray) {
-                    prices.add(mapJsonNode(ticker, data, OptionType.CALL));
-                    prices.add(mapJsonNode(ticker, data, OptionType.PUT));
-                }
-
-                var result = new OptionPricesDTO(maturityDate, prices);
-                //cache.put(ticker.getOid(), result);
-                return Either.right(result);
+                return parseJson(response.body());
             } else {
                 var msg = String.format("GET request failed. Status code: %s", response.statusCode());
                 return Either.left(new Error.BusinessError(msg));
-
             }
 
         } catch (IOException | InterruptedException e) {
             return Either.left(new Error.BusinessError(e.getMessage()));
         }
+    }
+
+    Either<Error, OptionPricesDTO> parseJson(String body) {
+        var prices = new ArrayList<OptionPriceDTO>();
+
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode node = mapper.readTree(body);
+
+        JsonNode simple = node.get("simple");
+        JsonNode dataArray = simple.get(0).get("data");
+        var maturityDate = simple.get("maturityDate").asString();
+
+        for (var data : dataArray) {
+            prices.add(mapJsonNode(data, OptionType.CALL));
+            prices.add(mapJsonNode(data, OptionType.PUT));
+        }
+        var result = new OptionPricesDTO(maturityDate, prices);
+        return Either.right(result);
     }
 
     /*
@@ -103,7 +100,7 @@ public class EuroNextAdapter implements EuroNextPort  {
         return client;
     }
 
-    private OptionPriceDTO mapJsonNode(Ticker ticker, JsonNode node, OptionType ot) {
+    private OptionPriceDTO mapJsonNode(JsonNode node, OptionType ot) {
         return OptionPriceDTO.create(node, ot);
     }
 

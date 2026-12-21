@@ -1,10 +1,10 @@
 package harborview.rapanui.core.domain.stockmarket.stockoption;
 
 
+import harborview.rapanui.core.domain.stockmarket.stock.Stock;
 import harborview.shared.dto.Month;
 import harborview.shared.dto.OptionType;
 import harborview.shared.functional.Either;
-import harborview.stockmarket.stock.Stock;
 import harborview.rapanui.kernel.error.Error;
 
 public class StockOption {
@@ -43,16 +43,13 @@ public class StockOption {
                                                     Calculator calculator,
                                                     LifeCycle lifeCycle) {
 
-        /*
-        var ticker = StockOptionTicker.create(stock, ot, year, month, lifeCycle);
+        var ticker = StockOptionTicker.create(stock.getTicker(), ot, year, month);
 
         if (ticker.isRight()) {
             return Either.left(ticker.getLeft());
         }
-        return Either.right(new StockOption(stock, ticker.getRight(), calculator, LifeCycle.FROM_JSON));
 
-         */
-        return null;
+        return Either.right(new StockOption(stock, ticker.getRight(), calculator, LifeCycle.FROM_JSON));
 
     }
 

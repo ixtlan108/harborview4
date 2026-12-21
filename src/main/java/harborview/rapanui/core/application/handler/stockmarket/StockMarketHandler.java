@@ -35,7 +35,12 @@ public class StockMarketHandler implements StockMarketPort  {
         }
     }
 
-   private static OptionPurchaseDTO toDto(StockOptionPurchase purchase) {
+    @Override
+    public Either<Error, OptionPurchaseDTO> findOption(int oid) {
+        return null;
+    }
+
+    private static OptionPurchaseDTO toDto(StockOptionPurchase purchase) {
         return new OptionPurchaseDTO(purchase);
     }
 

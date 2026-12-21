@@ -10,4 +10,15 @@ public class Stock {
         this.ticker = ticker;
     }
 
+    public Ticker getTicker() {
+        return ticker;
+    }
+
+    public Price getPrice() {
+        return price;
+    }
+
+    public void setPrice(Price price) {
+        this.price = price;
+    }
 }

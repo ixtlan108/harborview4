@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import java.sql.Date;
 
 @Service
-@Profile("dev")
+@Profile({"dev","integration"})
 public class StockMarketAdapterDev extends StockMarketAdapter {
 
     private final Logger logger = LogManager.getLogger(StockMarketAdapterDev.class);

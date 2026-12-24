@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 
-@Profile("dev")
+@Profile({"dev","integration"})
 @Component
 public class CritterReposAdapterDev extends CritterReposAdapter {
 

@@ -71,7 +71,7 @@ public class EuroNextAdapter implements EuroNextPort  {
 
         JsonNode simple = node.get("simple");
         JsonNode dataArray = simple.get(0).get("data");
-        var maturityDate = simple.get("maturityDate").asString();
+        var maturityDate = simple.get(0).get("maturityDate").asString();
 
         for (var data : dataArray) {
             prices.add(mapJsonNode(data, OptionType.CALL));

@@ -16,8 +16,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-@Profile("dev")
+
 @Component
+@Profile({"dev","integration"})
 public class StockMarketAdapter implements StockMarketRepository {
     protected final SqlSession session;
     private final EuroNextPort euroNextPort;

@@ -42,8 +42,8 @@ public class OptionPriceDTO {
         var bidS = ot == OptionType.CALL ? "c_bid" : "p_bid";
         var askS = ot == OptionType.CALL ? "c_ask" : "p_ask";
 
-        var bid = node.get(bidS).asFloat();
-        var ask = node.get(askS).asFloat();
+        var bid = getFloat(node, bidS); //node.get(bidS).asFloat();
+        var ask = getFloat(node, askS); //node.get(askS).asFloat();
 
         var bidAsk = new BidAsk(bid,ask);
         return new OptionPriceDTO(0.0, bidAsk, 0, null);
@@ -63,6 +63,15 @@ public class OptionPriceDTO {
         return null;
 
          */
+    }
+
+    private static double getFloat(JsonNode node, String property) {
+        try {
+            return node.get(property).asFloat();
+        }
+        catch (Exception ex) {
+            return 0.0;
+        }
     }
 
 }

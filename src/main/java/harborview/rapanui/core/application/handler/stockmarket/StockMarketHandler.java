@@ -6,12 +6,14 @@ import harborview.rapanui.core.domain.stockmarket.stockoption.StockOptionPurchas
 import harborview.rapanui.core.domain.value.stockmarket.PurchaseType;
 import harborview.rapanui.kernel.dto.OptionPurchaseDTO;
 import harborview.rapanui.kernel.error.Error;
+import harborview.shared.annotation.ApplicationService;
 import harborview.shared.functional.Either;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
+@ApplicationService
 @Component
 public class StockMarketHandler implements StockMarketPort  {
 
